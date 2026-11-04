@@ -1,0 +1,27 @@
+# PULSE® — Your money. Your momentum.
+
+A premium, fully interactive personal-finance web app (demo). Built with Next.js 15 (App Router), React 19, TypeScript, Tailwind v4, Motion, GSAP and Recharts.
+
+> **All data is fictional.** No bank, card network or payment provider is connected; transfers and cards are simulated in your browser.
+
+## Highlights
+- Net-worth hero with animated chart, range selector (1W–ALL) and previous-period comparison
+- **Pulse Activity** — 30 days of money flow drawn as a heartbeat
+- Transactions workspace: combined search/filters/sort, details drawer, add/delete, CSV export
+- Accounts, 3D virtual cards (flip, freeze, limits, create new), 5-step simulated transfer wizard
+- Budgets, savings goals (with completion burst), recurring payments, notifications
+- Analytics (6 linked charts + financial-health score) and Reports (CSV + print-to-PDF)
+- English / Arabic (full RTL), dark / light themes, compact density, privacy blur
+- Command center `Ctrl/⌘ + K`; shortcuts: `N` new transaction · `T` transfer · `/` search · `G` then `D T A C F B O N R S` to navigate
+- One source of truth: every page recalculates from the same local dataset; "Reset demo data" in Settings
+
+## Run
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
+npm run lint && npm run typecheck
+```
+
+## Structure
+`src/lib` (types, seed, finance maths, i18n) · `src/store` (reducer, context, actions) · `src/components` (ui, shell, charts) · `src/features/*` (one folder per route) · `src/app/*` (routes)
