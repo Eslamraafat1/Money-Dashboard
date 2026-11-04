@@ -79,7 +79,7 @@ export function FutureYou() {
               <linearGradient id="fy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--accent)" stopOpacity=".32" /><stop offset="1" stopColor="var(--accent)" stopOpacity="0" /></linearGradient>
             </defs>
             <CartesianGrid vertical={false} stroke="var(--grid)" strokeDasharray="2 6" />
-            <XAxis dataKey="i" axisLine={false} tickLine={false} tickMargin={8} interval={Math.max(1, Math.floor(months / 5)) - 1} tickFormatter={(i: number) => formatMonthKey(addMonths(DEMO_MONTH, i), lang, "shortYear")} />
+            <XAxis padding={{ left: 16, right: 16 }} dataKey="i" axisLine={false} tickLine={false} tickMargin={8} interval={Math.max(1, Math.floor(months / 5)) - 1} tickFormatter={(i: number) => formatMonthKey(addMonths(DEMO_MONTH, i), lang, "shortYear")} />
             <YAxis hide domain={["dataMin", "dataMax"]} />
             <Tooltip isAnimationActive={false} cursor={{ stroke: "var(--text-3)", strokeDasharray: "3 4" }} content={({ active, payload }) => {
               if (!active || !payload?.length) return null;

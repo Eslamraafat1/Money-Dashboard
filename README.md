@@ -7,6 +7,7 @@ A premium, fully interactive personal-finance web app (demo). Built with Next.js
 > **All data is fictional.** No bank, card network or payment provider is connected; transfers and cards are simulated in your browser.
 
 ## Highlights
+- **Ask PULSE** — a local, bilingual assistant that answers from your ledger ("How much did I spend on food?", "Can I afford 5,000?")
 - **Time Machine** — drag or replay 18 months; net worth, income, spending and top categories rewind with it
 - **Money Flow** — animated income → categories / savings diagram, switchable by month
 - **Future You** — what-if sliders (saving, growth, years) projecting net worth against your current plan
@@ -17,7 +18,7 @@ A premium, fully interactive personal-finance web app (demo). Built with Next.js
 - Budgets, savings goals (with completion burst), recurring payments, notifications
 - Analytics (6 linked charts + financial-health score) and Reports (CSV + print-to-PDF)
 - English / Arabic (full RTL), dark / light themes, compact density, privacy blur
-- Command center `Ctrl/⌘ + K`; shortcuts: `N` new transaction · `T` transfer · `/` search · `G` then `D T A C F B O N R S` to navigate
+- Command center `Ctrl/⌘ + K`; shortcuts: `N` new transaction · `T` transfer · `A` ask PULSE · `?` all shortcuts · `/` search · `G` then `D T A C F B O N R S` to navigate
 - One source of truth: every page recalculates from the same local dataset; "Reset demo data" in Settings
 
 ## Run

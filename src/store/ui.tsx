@@ -12,6 +12,8 @@ interface UIState {
   palette: boolean;
   notifs: boolean;
   more: boolean;
+  assistant: boolean;
+  shortcuts: boolean;
 }
 interface UICtx extends UIState {
   openTx: (preset?: Partial<NewTxInput>) => void;
@@ -27,6 +29,8 @@ interface UICtx extends UIState {
   setPalette: (v: boolean) => void;
   setNotifs: (v: boolean) => void;
   setMore: (v: boolean) => void;
+  setAssistant: (v: boolean) => void;
+  setShortcuts: (v: boolean) => void;
 }
 const Ctx = createContext<UICtx | null>(null);
 
@@ -39,6 +43,8 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
   const [palette, setPalette] = useState(false);
   const [notifs, setNotifs] = useState(false);
   const [more, setMore] = useState(false);
+  const [assistant, setAssistant] = useState(false);
+  const [shortcuts, setShortcuts] = useState(false);
 
   const openTx = useCallback((preset?: Partial<NewTxInput>) => setTx({ open: true, preset }), []);
   const closeTx = useCallback(() => setTx((s) => ({ ...s, open: false })), []);
@@ -53,11 +59,11 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
 
   const value = useMemo<UICtx>(
     () => ({
-      txForm, budgetForm, goalForm, accountForm, transfer, palette, notifs, more,
+      txForm, budgetForm, goalForm, accountForm, transfer, palette, notifs, more, assistant, shortcuts,
       openTx, closeTx, openBudget, closeBudget, openGoal, closeGoal, openAccount, closeAccount,
-      openTransfer, closeTransfer, setPalette, setNotifs, setMore,
+      openTransfer, closeTransfer, setPalette, setNotifs, setMore, setAssistant, setShortcuts,
     }),
-    [txForm, budgetForm, goalForm, accountForm, transfer, palette, notifs, more, openTx, closeTx, openBudget, closeBudget, openGoal, closeGoal, openAccount, closeAccount, openTransfer, closeTransfer],
+    [txForm, budgetForm, goalForm, accountForm, transfer, palette, notifs, more, assistant, shortcuts, openTx, closeTx, openBudget, closeBudget, openGoal, closeGoal, openAccount, closeAccount, openTransfer, closeTransfer],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

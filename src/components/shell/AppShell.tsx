@@ -17,6 +17,8 @@ import { TransactionFormModal } from "@/features/forms/TransactionFormModal";
 import { BudgetFormModal } from "@/features/forms/BudgetFormModal";
 import { GoalFormModal } from "@/features/forms/GoalFormModal";
 import { AccountFormModal } from "@/features/forms/AccountFormModal";
+import { Assistant } from "./Assistant";
+import { ShortcutsModal } from "./ShortcutsModal";
 import { TransferModal } from "@/features/transfers/TransferModal";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -67,6 +69,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       else if (k === "n") { e.preventDefault(); ui.openTx(); }
       else if (k === "t") { e.preventDefault(); ui.openTransfer(); }
       else if (k === "/") { e.preventDefault(); ui.setPalette(true); }
+      else if (k === "a") { e.preventDefault(); ui.setAssistant(true); }
+      else if (k === "?") { e.preventDefault(); ui.setShortcuts(true); }
     };
     window.addEventListener("keydown", on);
     return () => window.removeEventListener("keydown", on);
@@ -99,6 +103,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <GoalFormModal />
       <AccountFormModal />
       <TransferModal />
+      <Assistant />
+      <ShortcutsModal />
     </div>
   );
 }

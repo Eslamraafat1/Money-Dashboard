@@ -100,6 +100,7 @@ export function CommandPalette() {
       { id: "a-tr", group: t("search.g.actions"), label: t("qa.transfer"), icon: Send, keywords: "send move money transfer تحويل", run: () => { close(); ui.openTransfer(); } },
       { id: "a-bu", group: t("search.g.actions"), label: t("qa.budget"), icon: Wallet, keywords: "create budget ميزانية", run: () => { close(); ui.openBudget(); } },
       { id: "a-go", group: t("search.g.actions"), label: t("qa.goal"), icon: Target, keywords: "add savings goal هدف", run: () => { close(); ui.openGoal(); } },
+      { id: "a-ai", group: t("search.g.actions"), label: t("asst.title"), icon: Sparkles, keywords: "ask assistant ai help question اسأل مساعد", run: () => { close(); ui.setAssistant(true); } },
       { id: "a-th", group: t("search.g.actions"), label: t("theme.toggle"), icon: Moon, keywords: "dark light theme mode مظهر", run: () => { close(); update({ theme: resolvedTheme === "dark" ? "light" : "dark" }); } },
       { id: "a-la", group: t("search.g.actions"), label: t("lang.switch"), icon: Languages, keywords: "language arabic english لغة عربي", run: () => { close(); update({ lang: lang === "en" ? "ar" : "en" }); } },
       { id: "a-pr", group: t("search.g.actions"), label: t("privacy.hide"), icon: Eye, keywords: "privacy hide balances خصوصية", run: () => { close(); update({ hideBalances: !prefs.hideBalances }); } },
