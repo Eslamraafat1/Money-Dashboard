@@ -2,6 +2,8 @@
 
 A premium, fully interactive personal-finance web app (demo). Built with Next.js 15 (App Router), React 19, TypeScript, Tailwind v4, Motion, GSAP and Recharts.
 
+**🔗 Live demo: https://money-dashboard-teal-seven.vercel.app**
+
 > **All data is fictional.** No bank, card network or payment provider is connected; transfers and cards are simulated in your browser.
 
 ## Highlights
