@@ -164,9 +164,11 @@ function buildTransactions(): Transaction[] {
     if (!last && idx % 3 === 1 && mk < addMonths(DEMO_MONTH, -1)) {
       push({ merchant: "Studio Nadir", description: "Freelance design project", ar: { merchant: "ستوديو نادر", description: "مشروع تصميم حر" }, amount: 6000 + Math.floor(rng() * 8) * 1000, currency: "EGP", date: clampDay(mk, 15), category: "freelance", accountId: "acc_current", type: "income" });
     }
-    // monthly savings transfers
-    push({ merchant: "Monthly savings", description: "Automatic transfer to savings", ar: { merchant: "ادخار شهري", description: "تحويل تلقائي إلى الادخار" }, amount: 20000, currency: "EGP", date: `${mk}-02`, category: "transfer", accountId: "acc_current", toAccountId: "acc_savings", toAmount: 20000, fee: 0, type: "transfer" });
-    push({ merchant: "Investment top-up", description: "Transfer to Growth Portfolio", ar: { merchant: "إيداع استثماري", description: "تحويل إلى محفظة النمو" }, amount: 12300, currency: "EGP", date: `${mk}-02`, category: "transfer", accountId: "acc_current", toAccountId: "acc_invest", toAmount: 253.61, fee: 0, type: "transfer" });
+    // monthly savings transfers (staged: the habit builds up over time)
+    const toSavings = idx >= 5 ? 20000 : 0;
+    const toInvest = idx >= 9 ? 12300 : 0;
+    if (toSavings) push({ merchant: "Monthly savings", description: "Automatic transfer to savings", ar: { merchant: "ادخار شهري", description: "تحويل تلقائي إلى الادخار" }, amount: toSavings, currency: "EGP", date: `${mk}-02`, category: "transfer", accountId: "acc_current", toAccountId: "acc_savings", toAmount: toSavings, fee: 0, type: "transfer" });
+    if (toInvest) push({ merchant: "Investment top-up", description: "Transfer to Growth Portfolio", ar: { merchant: "إيداع استثماري", description: "تحويل إلى محفظة النمو" }, amount: toInvest, currency: "EGP", date: `${mk}-02`, category: "transfer", accountId: "acc_current", toAccountId: "acc_invest", toAmount: 253.61, fee: 0, type: "transfer" });
 
     // fixed recurring
     FIXED.forEach((f) =>
@@ -200,6 +202,16 @@ function buildTransactions(): Transaction[] {
         });
       });
     });
+  });
+
+  // external commitments (family support, loan repayments): keeps long-run net worth realistic
+  months.forEach((mk, idx) => {
+    const inc = txs.filter((x) => x.date.startsWith(mk) && x.type === "income").reduce((a, x) => a + x.amount, 0);
+    const exp = txs.filter((x) => x.date.startsWith(mk) && x.type === "expense").reduce((a, x) => a + x.amount, 0);
+    const saved = (idx >= 5 ? 20000 : 0) + (idx >= 9 ? 12300 : 0);
+    const out = Math.round(inc - exp - Math.max(saved, 2000));
+    if (out > 0)
+      push({ merchant: "Family & debt payments", description: "Support and loan repayments", ar: { merchant: "دعم الأسرة وسداد القروض", description: "مساعدات وأقساط" }, amount: out, currency: "EGP", date: `${mk}-05`, category: "transfer", accountId: "acc_current", type: "transfer", fee: 0 });
   });
 
   // a declined payment that must never count towards totals

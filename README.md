@@ -7,6 +7,9 @@ A premium, fully interactive personal-finance web app (demo). Built with Next.js
 > **All data is fictional.** No bank, card network or payment provider is connected; transfers and cards are simulated in your browser.
 
 ## Highlights
+- **Time Machine** — drag or replay 18 months; net worth, income, spending and top categories rewind with it
+- **Money Flow** — animated income → categories / savings diagram, switchable by month
+- **Future You** — what-if sliders (saving, growth, years) projecting net worth against your current plan
 - Net-worth hero with animated chart, range selector (1W–ALL) and previous-period comparison
 - **Pulse Activity** — 30 days of money flow drawn as a heartbeat
 - Transactions workspace: combined search/filters/sort, details drawer, add/delete, CSV export

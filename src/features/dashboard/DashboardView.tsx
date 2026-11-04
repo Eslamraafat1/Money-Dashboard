@@ -8,6 +8,9 @@ import { PageHeader } from "@/components/PageHeader";
 import { PulseActivity } from "@/components/charts/PulseActivity";
 import { SectionTitle } from "@/components/ui/misc";
 import { Reveal } from "@/components/ui/Reveal";
+import { TimeMachine } from "./TimeMachine";
+import { MoneyFlow } from "./MoneyFlow";
+import { FutureYou } from "./FutureYou";
 import { NetWorthHero, FinancialOverview } from "./Hero";
 import {
   AccountsSummary,
@@ -51,6 +54,10 @@ export function DashboardView() {
           <PulseActivity />
         </section></Reveal>
         <Reveal className="lg:col-span-4"><AccountsSummary /></Reveal>
+
+        <Reveal className="lg:col-span-12"><TimeMachine /></Reveal>
+        <Reveal className="lg:col-span-7"><MoneyFlow /></Reveal>
+        <Reveal className="lg:col-span-5"><FutureYou /></Reveal>
 
         <Reveal className="lg:col-span-5"><IncomeVsExpenses /></Reveal>
         <Reveal className="lg:col-span-7"><RecentTransactions /></Reveal>

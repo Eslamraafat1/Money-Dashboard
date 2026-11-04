@@ -107,7 +107,7 @@ function txDelta(t: Transaction): number {
   if (!counts(t)) return 0;
   if (t.type === "income") return txEgp(t);
   if (t.type === "expense") return -txEgp(t);
-  return -toEgp(t.fee ?? 0, t.currency);
+  return -toEgp((t.fee ?? 0) + (t.toAccountId ? 0 : t.amount), t.currency);
 }
 function marketAdj(investEgp: number, daysBack: number) {
   return investEgp * (-0.00035 * daysBack + 0.025 * Math.sin(daysBack / 17));
