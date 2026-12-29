@@ -31,3 +31,7 @@ npm run lint && npm run typecheck
 
 ## Structure
 `src/lib` (types, seed, finance maths, i18n) · `src/store` (reducer, context, actions) · `src/components` (ui, shell, charts) · `src/features/*` (one folder per route) · `src/app/*` (routes)
+
+---
+
+Built by [Eslam Raafat](https://new-portfolio-ashy-xi.vercel.app), freelance frontend developer in Egypt.
